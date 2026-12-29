@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch: 
+
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps: 
+      - name: Checkout repository
+        uses: git pull
+      
+      - name: Install dependencies
+        run: npm Install
+      
+      - name: Run tests
+        run: npm run test
+
